@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Contato</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 600px;
+            width: 100%;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #007bff;
+            border-color: #007bff;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .checkbox-container input {
+            margin-right: 10px;
+        }
+        button {
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        button:focus {
+            outline: 2px solid #0056b3;
+        }
+        .message {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 4px;
+            display: none;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Formulário de Contato</h1>
+        <form id="contactForm">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" required aria-describedby="nome-error">
+            <div id="nome-error" class="error" style="display:none;">Por favor, insira seu nome.</div>
+
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" required aria-describedby="email-error">
+            <div id="email-error" class="error" style="display:none;">Por favor, insira um e-mail válido.</div>
+
+            <label for="assunto">Assunto:</label>
+            <select id="assunto" name="assunto" required>
+                <option value="">Selecione um assunto</option>
+                <option value="duvida">Dúvida</option>
+                <option value="sugestao">Sugestão</option>
+                <option value="reclamacao">Reclamação</option>
+            </select>
+
+            <label for="mensagem">Mensagem:</label>
+            <textarea id="mensagem" name="mensagem" required></textarea>
+
+            <div class="checkbox-container">
+                <input type="checkbox" id="confirmacao" name="confirmacao">
+                <label for="confirmacao">Confirmo que li e aceito os termos.</label>
+            </div>
+
+            <button type="submit" id="submitBtn" disabled>Enviar</button>
+        </form>
+        <div id="thankYouMessage" class="message" aria-live="polite"></div>
+    </div>
+
+    <script>
+        const checkbox = document.getElementById('confirmacao');
+        const submitBtn = document.getElementById('submitBtn');
+        const form = document.getElementById('contactForm');
+        const messageDiv = document.getElementById('thankYouMessage');
+
+        // Habilitar/desabilitar botão baseado no checkbox
+        checkbox.addEventListener('change', function() {
+            submitBtn.disabled = !this.checked;
+        });
+
+        // Interceptar envio do formulário
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Evitar recarregar a página
+
+            // Exibir mensagem de agradecimento
+            messageDiv.textContent = 'Obrigado por sua mensagem! Entraremos em contato em breve.';
+            messageDiv.style.display = 'block';
+
+            // Limpar formulário
+            form.reset();
+            submitBtn.disabled = true; // Re-desabilitar botão após reset
+
+            // Ocultar mensagem após 5 segundos (opcional para UX)
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
